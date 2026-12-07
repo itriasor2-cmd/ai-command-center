@@ -28,6 +28,7 @@
   var App = {
     prefill: '',
     launcherPrefill: '',
+    launcherAgent: '',
     taskProjectFilter: '',
     current: 'dashboard',
     go: function (route) { window.location.hash = '#/' + route; },
@@ -37,7 +38,13 @@
       });
     },
     applyAccent: function () {
-      document.body.classList.toggle('accent-teal', window.Store.state.settings.accent === 'teal');
+      var accent = (window.Store.state && window.Store.state.settings.accent) || 'teal';
+      if (['teal', 'gold', 'violet', 'rose'].indexOf(accent) === -1) accent = 'teal';
+      document.body.setAttribute('data-accent', accent);
+      document.body.classList.toggle('accent-teal', accent === 'teal');
+      document.body.classList.toggle('accent-gold', accent === 'gold');
+      document.body.classList.toggle('accent-violet', accent === 'violet');
+      document.body.classList.toggle('accent-rose', accent === 'rose');
     }
   };
   window.App = App;
@@ -114,6 +121,7 @@
       view.innerHTML = '<div class="card"><h1>Something went wrong</h1><p class="muted">This view hit an error. Your saved data is untouched — try another section, or reload the app.</p><button class="btn btn-gold" onclick="location.reload()">Reload app</button></div>';
     }
     renderNav();
+    if (window.Extras && window.Extras.onRoute) { try { window.Extras.onRoute(App.current); } catch (e) { console.warn('Extras hook failed:', e); } }
     view.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
@@ -153,6 +161,7 @@
     App.wireNav(document.querySelector('.topbar'));
     window.addEventListener('hashchange', route);
     route();
+    if (window.Extras && window.Extras.init) { try { window.Extras.init(); } catch (e) { console.warn('Extras init failed:', e); } }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

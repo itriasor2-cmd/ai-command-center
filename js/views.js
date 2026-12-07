@@ -808,6 +808,14 @@
       '<button class="btn" id="lf-task">Save as task</button></div></div></div>';
     window.App.launcherPrefill = '';
     var selected = [];
+    /* v2: agent chips / Prompt of the Day can preselect a single agent. */
+    if (window.App.launcherAgent) {
+      selected = [window.App.launcherAgent];
+      window.App.launcherAgent = '';
+      qs(el, '#lf-mode').value = 'single';
+      qs(el, '#lf-agents').classList.remove('hidden');
+      qsa(el, '[data-lf-agent]').forEach(function (c) { c.classList.toggle('active', selected.indexOf(c.getAttribute('data-lf-agent')) !== -1); });
+    }
     qs(el, '#lf-mode').addEventListener('change', function (e) {
       qs(el, '#lf-agents').classList.toggle('hidden', e.target.value === 'auto');
     });
@@ -1267,7 +1275,7 @@
       '<div><label for="sf-autonomy">Autonomy</label><select id="sf-autonomy" name="autonomy">' +
       ['Advanced', 'Balanced', 'Cautious'].map(function (a) { return '<option' + (a === set.autonomy ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></div>' +
       '<div><label for="sf-lang">Default prompt language</label><select id="sf-lang" name="language"><option value="en"' + (set.language === 'en' ? ' selected' : '') + '>English</option><option value="fr"' + (set.language === 'fr' ? ' selected' : '') + '>Français</option></select></div>' +
-      '<div><label for="sf-accent">Accent theme</label><select id="sf-accent" name="accent"><option value="gold"' + (set.accent === 'gold' ? ' selected' : '') + '>Gold</option><option value="teal"' + (set.accent === 'teal' ? ' selected' : '') + '>Teal</option></select></div></div>' +
+      '<div><label for="sf-accent">Accent theme</label><select id="sf-accent" name="accent">' + [['teal', 'Teal'], ['gold', 'Gold'], ['violet', 'Violet'], ['rose', 'Rose']].map(function (o) { return '<option value="' + o[0] + '"' + (set.accent === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>' +
       '<label for="sf-personality">Personality</label><input id="sf-personality" name="personality" type="text" value="' + esc(set.personality) + '">' +
       '<label class="checkline mt-sm"><input type="checkbox" name="memoryApproval"' + (set.memoryApproval ? ' checked' : '') + '> Ask my approval before saving memories (recommended)</label>' +
       '<div class="row mt"><button class="btn btn-gold" type="submit">Save settings</button></div></form></div>' +
@@ -1293,7 +1301,7 @@
       '<button class="btn btn-danger" id="data-erase">Erase all data</button></div></div>' +
 
       '<div class="card mt"><h2 style="margin-top:0">About this app</h2>' +
-      '<p class="small">AI Command Center v1.0 — offline-first personal AI operating system. Core features work on-device at zero cost. ChatGPT execution uses the free copy/open handoff. API models are optional and require your own backend; provider usage may cost money and is never required. See README.md in the download package for install and hosting guides.</p></div>';
+      '<p class="small">AI Command Center v2.0 — offline-first personal AI operating system. New in v2: guided tour, plain-language help on every screen, Ctrl/Cmd+K command palette, Quick Capture, Focus Mode, Prompt of the Day, momentum streaks, agent try-chips, and four accent themes. Core features work on-device at zero cost. ChatGPT execution uses the free copy/open handoff. API models are optional and require your own backend; provider usage may cost money and is never required. See README.md in the download package for install and hosting guides.</p></div>';
 
     qs(el, '#setForm').addEventListener('submit', function (e) {
       e.preventDefault();

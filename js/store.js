@@ -73,7 +73,8 @@
         autonomy: 'Balanced',
         personality: 'Balanced, professional, friendly and direct',
         language: 'en',
-        accent: 'gold',
+        accent: 'teal',
+        tourDone: false,
         memoryApproval: true,
         provider: { name: '', model: '', endpoint: '', status: 'Not connected' }
       },
@@ -134,6 +135,7 @@
         }
       },
       chats: [],
+      focusSessions: [],
       activity: [
         { id: uid(), ts: t, type: 'system', message: 'Command Center initialized with generic example data (editable and deletable).' }
       ]
@@ -169,6 +171,10 @@
     s.money.product = s.money.product || { cards: [], checks: [] };
     s.money.equipment = s.money.equipment || { cards: [], checks: [] };
     s.settings.provider = s.settings.provider || { name: '', model: '', endpoint: '', status: 'Not connected' };
+    /* v2 defaults — safe merge for v1 saved/imported data: only fill what is missing, never wipe. */
+    if (!s.settings.accent) s.settings.accent = 'teal';
+    if (typeof s.settings.tourDone !== 'boolean') s.settings.tourDone = false;
+    if (!Array.isArray(s.focusSessions)) s.focusSessions = [];
     return s;
   }
 
@@ -213,7 +219,7 @@
     var fresh = seedState();
     fresh.projects = []; fresh.tasks = []; fresh.prompts = []; fresh.memories = [];
     fresh.documents = []; fresh.research = []; fresh.missions = []; fresh.approvals = [];
-    fresh.chats = []; fresh.money.product.cards = []; fresh.money.equipment.cards = [];
+    fresh.chats = []; fresh.focusSessions = []; fresh.money.product.cards = []; fresh.money.equipment.cards = [];
     fresh.activity = [{ id: uid(), ts: nowISO(), type: 'data', message: 'All data erased. Fresh empty Command Center.' }];
     state = fresh;
     save();
