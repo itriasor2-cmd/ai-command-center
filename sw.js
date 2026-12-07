@@ -1,7 +1,7 @@
 /* AI Command Center — service worker
    Cache-first app shell. Bump CACHE_VERSION whenever you change app files
    so installed copies pick up the new version. */
-var CACHE_VERSION = 'aicc-v1';
+var CACHE_VERSION = 'aicc-v2';
 var APP_SHELL = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ var APP_SHELL = [
   './js/store.js',
   './js/brain.js',
   './js/views.js',
+  './js/extras.js',
   './js/app.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
